@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 九州慢活溫泉之旅｜7天6夜三人家庭手冊</title>
+  <style>
+    :root {
+      --bg-color: #f9f7f2;
+      --card-bg: #ffffff;
+      --primary: #2c4a52;     /* 墨青色 */
+      --secondary: #8e6c4a;   /* 暖木金 */
+      --accent: #d97757;      /* 晚霞橘 */
+      --text-main: #2d3134;
+      --text-muted: #6b7280;
+      --border: #e6e0d5;
+      --tag-bg: #f1ece1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #243b42 0%, #3a5f69 100%);
+      color: #fff;
+      padding: 48px 20px 56px;
+      text-align: center;
+      position: relative;
+    }
+
+    header .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: #dfd3c3;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    header .meta-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    header .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: -28px auto 0;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 8px 0;
+      font-size: 0.94rem;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--secondary);
+      min-width: 110px;
+    }
+
+    .info-value {
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(44, 74, 82, 0.2);
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--tag-bg);
+    }
+
+    .day-badge {
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+
+    .day-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stay-tag {
+      background: var(--tag-bg);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #e2dcd0;
+    }
+
+    .time-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .time-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .time-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .time-slot {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .time-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .time-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      text-decoration: none;
+      background: #eef3f4;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .map-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tips-box {
+      background: #fffdf9;
+      border: 1px solid #e6dcc8;
+      border-left: 5px solid var(--secondary);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 28px;
+    }
+
+    .tips-box h3 {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .tips-box ul {
+      padding-left: 20px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .tips-box li {
+      margin-bottom: 8px;
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(44, 74, 82, 0.25);
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #1f353b;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: #73563a;
+    }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .day-tabs, .action-bar { display: none !important; }
+      .day-card { display: block !important; break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+      header { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="subtitle">2027 KYUSHU RELAXING FAMILY TRIP</div>
+    <h1>九州慢活溫泉與美食 7 天 6 夜</h1>
+    <div class="meta-badges">
+      <span class="badge">📅 2027/1/29 (五) – 2/4 (四)</span>
+      <span class="badge">👨‍👩‍👧 三人家庭慢遊</span>
+      <span class="badge">♨️ 福岡・熊本・由布院・界 別府</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="overview-grid">
+      <div class="card">
+        <div class="card-title">✈️ 航班資訊</div>
+        <div class="info-row">
+          <span class="info-label">1/29 (五) 去程</span>
+          <span class="info-value"><strong>長榮 BR106</strong><br>08:00 桃園 TPE → 11:15 福岡 FUK</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">2/4 (四) 回程</span>
+          <span class="info-value"><strong>亞航 AK1511</strong><br>16:35 福岡 FUK → 18:25 桃園 TPE</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏨 住宿安排（共 6 晚）</div>
+        <div class="info-row">
+          <span class="info-label">1/29 – 1/31 (2晚)</span>
+          <span class="info-value"><strong>The Royal Park Hotel Fukuoka</strong><br>博多站步行 5 分鐘（鄰近運河城）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">1/31 – 2/2 (2晚)</span>
+          <span class="info-value"><strong>星野集團 界 別府</strong><br>隈研吾設計・全海景溫泉一泊二食</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">2/2 – 2/4 (2晚)</span>
+          <span class="info-value"><strong>The Royal Park Hotel Fukuoka</strong><br>領回寄放行李・輕鬆採買返程</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-tabs" id="dayTabs">
+      <button class="tab-btn active" onclick="filterDay('all', this)">全部行程 (7天)</button>
+      <button class="tab-btn" onclick="filterDay('day1', this)">Day 1 抵達福岡</button>
+      <button class="tab-btn" onclick="filterDay('day2', this)">Day 2 熊本慢遊</button>
+      <button class="tab-btn" onclick="filterDay('day3', this)">Day 3 由布院→界別府</button>
+      <button class="tab-btn" onclick="filterDay('day4', this)">Day 4 別府溫泉度假</button>
+      <button class="tab-btn" onclick="filterDay('day5', this)">Day 5 返回天神購物</button>
+      <button class="tab-btn" onclick="filterDay('day6', this)">Day 6 太宰府賞梅</button>
+      <button class="tab-btn" onclick="filterDay('day7', this)">Day 7 神社與返程</button>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-card" data-day="day1">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 1</span>
+          <span class="day-title">1/29 (五) 抵達福岡 → 博多運河城與中洲漫步</span>
+        </div>
+        <span class="stay-tag">🏨 The Royal Park Hotel Fukuoka</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">11:15 – 12:30</div>
+          <div class="time-title">抵達福岡機場 → 搭計程車前往飯店寄放行李 <a class="map-link" href="https://maps.google.com/?q=The+Royal+Park+Hotel+Fukuoka" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">機場離市區極近，三人搭計程車約 15 分鐘直達飯店，免去搬運行李上下地鐵的辛勞。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">13:00 – 14:30</div>
+          <div class="time-title">午餐：博多水炊雞肉鍋 或 運河城拉麵</div>
+          <div class="time-desc">推薦品嚐暖胃的「博多華味鳥」水炊雞肉鍋，或至飯店對面的博多運河城拉麵競技場用餐。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">15:00 – 17:30</div>
+          <div class="time-title">飯店 Check-in 休息 ＋ 博多運河城輕鬆逛街 <a class="map-link" href="https://maps.google.com/?q=Canal+City+Hakata" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">辦理入住後稍作歇息，下午在運河城散步逛街、欣賞整點音樂水舞秀。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">18:30 – 20:30</div>
+          <div class="time-title">中洲河畔散步與博多美食晚餐</div>
+          <div class="time-desc">沿著那珂川散步感受中洲屋台夜色，晚餐可享用博多牛腸鍋或精緻燒肉。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card" data-day="day2">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 2</span>
+          <span class="day-title">1/30 (六) 熊本城與日式庭園慢遊（新幹線一日輕旅行）</span>
+        </div>
+        <span class="stay-tag">🏨 The Royal Park Hotel Fukuoka</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">09:30 – 10:15</div>
+          <div class="time-title">博多站搭乘九州新幹線前往熊本</div>
+          <div class="time-desc">車程僅約 35～40 分鐘，輕鬆快速抵達熊本。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">10:30 – 12:30</div>
+          <div class="time-title">參觀熊本城天守閣 <a class="map-link" href="https://maps.google.com/?q=Kumamoto+Castle" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">沿著無障礙空中特別參觀通路漫步，近距離欣賞重建後氣勢磅礡的熊本城。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">12:30 – 14:00</div>
+          <div class="time-title">午餐：城彩苑小吃 或 勝烈亭厚切炸豬排</div>
+          <div class="time-desc">在城腳下的「櫻之馬場 城彩苑」品嚐海膽可樂餅，或前往名店「勝烈亭」享用頂級炸豬排。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">14:30 – 16:00</div>
+          <div class="time-title">水前寺成趣園品抹茶 <a class="map-link" href="https://maps.google.com/?q=Suizenji+Jojuen+Garden" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">在迴游式日式庭園散步，於「古今傳授之間」茶屋坐賞迷你富士山景致並享用和菓子。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">16:30 – 18:30</div>
+          <div class="time-title">熊本商店街散步 → 搭新幹線返回博多</div>
+          <div class="time-desc">逛逛上通、下通商店街採買伴手禮後搭車回福岡，於博多站內百貨輕鬆享用晚餐。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-card" data-day="day3">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 3</span>
+          <span class="day-title">1/31 (日) 觀光列車「由布院之森」→ 湯之坪散步 → 入住界 別府</span>
+        </div>
+        <span class="stay-tag">♨️ 星野集團 界 別府</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">08:30</div>
+          <div class="time-title">退房並寄放大行李於博多飯店</div>
+          <div class="time-desc">將大件行李寄放於櫃檯（2/2 回來領取），三人輕裝帶 2 晚過夜包前往車站。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">09:17 或 10:11</div>
+          <div class="time-title">搭乘觀光特急「由布院之森」前往由布院</div>
+          <div class="time-desc">全車指定席觀光列車（車程約 2 小時 15 分），沿途欣賞山林美景並享用車上限定布丁與便當。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">11:30 – 13:45</div>
+          <div class="time-title">湯之坪街道慢逛 ＋ 金鱗湖賞景 <a class="map-link" href="https://maps.google.com/?q=Kinrin+Lake" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">過夜包寄放於由布院站前，沿途品嚐金賞可樂餅、B-speak 蛋糕卷，漫步至金鱗湖欣賞冬日湖景。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">14:00 – 15:00</div>
+          <div class="time-title">前往別府（龜之井巴士 或 包計程車翻越山嶺）</div>
+          <div class="time-desc">搭巴士約 50 分鐘，或三人包計程車約 30 分鐘直達飯店，沿途可遠眺由布岳與別府灣絕景。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">15:00 – 晚上</div>
+          <div class="time-title">準時入住「星野集團 界 別府」 <a class="map-link" href="https://maps.google.com/?q=Hoshino+Resorts+KAI+Beppu" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">享受隈研吾設計的海景客房與露天溫泉，晚餐享用大分山海會席料理，飯後體驗熱鬧的溫泉街「當地樂」活動。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-card" data-day="day4">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 4</span>
+          <span class="day-title">2/1 (一) 「界 別府」悠閒度假日 ＋ 別府地獄／空中纜車</span>
+        </div>
+        <span class="stay-tag">♨️ 星野集團 界 別府（連住第2晚）</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">07:30 – 10:30</div>
+          <div class="time-title">別府灣日出晨湯 ＋ 日式精緻朝食</div>
+          <div class="time-desc">連住兩晚無退房壓力！在房內欣賞海天一線日出，悠閒泡湯享用早餐。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">11:00 – 15:00</div>
+          <div class="time-title">別府海地獄巡禮 ＋ 地獄蒸料理午餐 <a class="map-link" href="https://maps.google.com/?q=Umi+Jigoku" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">參觀夢幻鈷藍色的「海地獄」（園區平坦好走），中午在鐵輪溫泉區體驗天然蒸氣烹調的地獄蒸美食（亦可視天氣搭別府空中纜車）。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">15:30 – 晚上</div>
+          <div class="time-title">提早返回飯店放空 ＋ 第二晚懷石饗宴</div>
+          <div class="time-desc">回到飯店體驗海景足湯、手湯與休憩區調酒，晚上享用截然不同菜色的第二晚會席料理。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-card" data-day="day5">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 5</span>
+          <span class="day-title">2/2 (二) 別府海濱晨間時光 → 返回福岡天神商圈購物</span>
+        </div>
+        <span class="stay-tag">🏨 The Royal Park Hotel Fukuoka</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">08:00 – 11:00</div>
+          <div class="time-title">最後一次海景溫泉與早餐 → 11:00 退房</div>
+          <div class="time-desc">享受別府悠閒早晨，退房後步行約 10 分鐘（或搭計程車 3 分鐘）至 JR 別府站。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">11:45 – 13:50</div>
+          <div class="time-title">搭乘 JR 特急「音速號 (Sonic)」返回博多</div>
+          <div class="time-desc">車程約 2 小時，舒適返回福岡市區。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">14:15</div>
+          <div class="time-title">回到飯店領取大行李並辦理入住</div>
+          <div class="time-desc">領回先前寄放的行李，稍作整理後輕鬆出門。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">15:30 – 20:30</div>
+          <div class="time-title">天神商圈百貨與地下街購物 <a class="map-link" href="https://maps.google.com/?q=Tenjin+Underground+Shopping+Center" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">搭地鐵 5 分鐘至天神站，逛岩田屋、大丸百貨與天神地下街，晚餐品嚐福岡現炸天婦羅或壽司。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-card" data-day="day6">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 6</span>
+          <span class="day-title">2/3 (三) 太宰府梅花祈福 ＋ 大濠公園湖畔午茶</span>
+        </div>
+        <span class="stay-tag">🏨 The Royal Park Hotel Fukuoka</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">09:30 – 12:30</div>
+          <div class="time-title">太宰府天滿宮賞梅與參拜 <a class="map-link" href="https://maps.google.com/?q=Dazaifu+Tenmangu" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">從博多巴士總站搭「旅人號」直達巴士（約 40 分鐘免轉車）。2 月初正值梅花盛開，表參道品嚐現烤梅枝餅與隈研吾星巴克。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">13:30 – 16:30</div>
+          <div class="time-title">大濠公園湖畔散步與景觀咖啡 <a class="map-link" href="https://maps.google.com/?q=Ohori+Park" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">返回市區後至大濠公園散步，在湖畔咖啡廳享受愜意的午後茶點時光。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">17:30 – 21:00</div>
+          <div class="time-title">博多站最後採買 ＋ 和牛燒肉慶祝晚餐</div>
+          <div class="time-desc">逛阪急百貨、AMU PLAZA 與 Yodobashi 補齊伴手禮，晚上享用豐盛的博多和牛燒肉或海鮮居酒屋。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 7 -->
+    <div class="day-card" data-day="day7">
+      <div class="day-header">
+        <div>
+          <span class="day-badge">DAY 7</span>
+          <span class="day-title">2/4 (四) 睡到自然醒 → 櫛田神社巡禮 → 悠閒返程</span>
+        </div>
+        <span class="stay-tag">✈️ 16:35 福岡起飛返台</span>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-slot">09:30 – 11:30</div>
+          <div class="time-title">櫛田神社參拜 ＋ 川端通商店街散步 <a class="map-link" href="https://maps.google.com/?q=Kushida+Shrine" target="_blank">📍 地圖</a></div>
+          <div class="time-desc">從飯店步行 6 分鐘即達福岡總鎮守「櫛田神社」，欣賞巨型裝飾山笠花車並漫步復古商店街。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">12:00 – 13:45</div>
+          <div class="time-title">整理行李 ＋ 博多豚骨拉麵午餐</div>
+          <div class="time-desc">回飯店打包戰利品並退房，在博多站享用最後一頓道地豚骨拉麵或明太子定食。</div>
+        </div>
+        <div class="time-item">
+          <div class="time-slot">14:00 – 16:35</div>
+          <div class="time-title">搭計程車前往福岡機場 → 搭乘 AK1511 返台</div>
+          <div class="time-desc">車程約 15 分鐘抵達機場，從容辦理登機與免稅店採買，16:35 起飛、18:25 抵達桃園。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 三人家庭出發前備忘錄</h3>
+      <ul>
+        <li><strong>JR 交通票券建議</strong>：購買「<strong>JR 九州鐵路周遊券（北九州版 5 日券）</strong>」（涵蓋 1/30～2/3），一張票即可包辦博多↔熊本新幹線、博多→由布院特急、別府→博多特急。</li>
+        <li><strong>「由布院之森」提前劃位</strong>：1/31 週日班次極為熱門，務必於乘車日 <strong>1 個月前（12/31 台灣時間 09:00）</strong> 上 JR 九州官網預訂指定席。</li>
+        <li><strong>冬季氣候與穿著</strong>：福岡市區白天約 8–12°C，但<strong>由布院與別府山區氣溫約 0–6°C</strong>，建議採洋蔥式穿法（發熱衣＋毛衣＋防風保暖外套），室內與電車暖氣較強方便穿脫。</li>
+        <li><strong>行李寄放技巧</strong>：1/31 退房時將大件行李寄放於 <em>The Royal Park Hotel Fukuoka</em>（因 2/2 再次入住，飯店通常皆可免費寄放，建議 Check-in 時先與櫃檯確認一聲）。</li>
+      </ul>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-action" onclick="copyUrl()">🔗 複製網址傳給家人</button>
+      <button class="btn-action btn-secondary" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+    </div>
+
+  </div>
+
+  <script>
+    function filterDay(dayId, btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      document.querySelectorAll('.day-card').forEach(card => {
+        if (dayId === 'all' || card.getAttribute('data-day') === dayId) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('已複製行程網址！可以直接貼到 LINE 群組分享給家人囉！');
+      });
+    }
+  </script>
+
+</body>
+</html>
