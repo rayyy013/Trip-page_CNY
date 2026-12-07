@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 九州冬日慢活溫泉之旅｜福岡・熊本・由布院・別府 7天6夜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #F7F5F0;
+      --card-bg: #FFFFFF;
+      --primary: #2B3A42;      /* 鐵紺色 */
+      --accent: #A67C52;       /* 暖金棕 */
+      --accent-soft: #EFE8DF;
+      --onsen: #B85D43;        /* 溫泉赤陶色 */
+      --text-main: #2C2C2C;
+      --text-muted: #666666;
+      --border: #E5E0D8;
+      --shadow: 0 8px 24px rgba(43, 58, 66, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(29, 43, 51, 0.88), rgba(58, 46, 38, 0.82)),
+                  url('https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 72px 24px 64px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    /* Overview Grid (Flights & Hotels) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .flight-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg-color);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .flight-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .flight-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .flight-time {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hotel-item {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .hotel-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hotel-dates {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hotel-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+
+    .hotel-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .badge-onsen {
+      background: var(--onsen);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Filter Tabs */
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Day Cards */
+    .day-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+
+    .day-card.highlight-onsen {
+      border-left: 6px solid var(--onsen);
+    }
+
+    .day-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .day-title {
+      font-size: 1.38rem;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .day-stay {
+      font-size: 0.88rem;
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid var(--accent-soft);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .time-label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .time-desc {
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .tip-box {
+      margin-top: 20px;
+      background: var(--bg-color);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tip-box strong {
+      color: var(--primary);
+    }
+
+    /* Checklist & Tips */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 5px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      .day-tabs { display: none; }
+      .day-card { display: block !important; break-inside: avoid; box-shadow: none; }
+      .hero { background: var(--primary) !important; color: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-badge">FAMILY SLOW TRAVEL · KYUSHU</div>
+    <h1>九州冬日慢活溫泉之旅</h1>
+    <p>福岡市區美食購物 × 熊本名城庭園 × 由布院晨霧 × 星野集團「界 別府」二連泊</p>
+    <div class="hero-meta">
+      <div class="meta-pill">📅 1/29（五）– 2/4（四）7天6夜</div>
+      <div class="meta-pill">👨‍👩‍👦 三人家庭悠閒步調</div>
+      <div class="meta-pill">♨️ 頂級海景溫泉一泊二食</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Flights & Hotels Overview -->
+    <div class="section-title">
+      <span>OVERVIEW</span>
+      <h2>航班與住宿總覽</h2>
+    </div>
+
+    <div class="overview-grid">
+      <!-- Flights -->
+      <div class="card">
+        <div class="card-header">
+          <h3>✈️ 航班資訊</h3>
+        </div>
+        <div class="flight-row">
+          <div>
+            <span class="flight-tag">去程 · 1/29（五）</span>
+            <div>長榮航空 BR106（TPE → FUK）</div>
+          </div>
+          <div class="flight-time">08:00 – 11:15</div>
+        </div>
+        <div class="flight-row">
+          <div>
+            <span class="flight-tag">回程 · 2/4（四）</span>
+            <div>亞洲航空 AK1511（FUK → TPE）</div>
+          </div>
+          <div class="flight-time">16:35 – 18:25</div>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 14px;">
+          💡 早去午回黃金時段，福岡機場距離市區僅約 15 分鐘車程，三人同行推薦直接搭計程車往返飯店最省力。
+        </p>
+      </div>
+
+      <!-- Hotels -->
+      <div class="card">
+        <div class="card-header">
+          <h3>🏨 住宿安排（不拖大行李移動）</h3>
+        </div>
+        <div class="hotel-item">
+          <div class="hotel-dates">1/29（五）
